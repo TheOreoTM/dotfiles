@@ -1,0 +1,8 @@
+# Never commit secrets or machine-local overrides
+*.local
+.env*
+*.pem
+*.key
+id_*
+hosts.yml
+mcp.json

@@ -1,0 +1,25 @@
+# dotfiles
+
+Shell, prompt, git and editor config.
+
+```sh
+git clone https://github.com/TheOreoTM/dotfiles ~/dotfiles
+cd ~/dotfiles
+./install.sh --dry-run   # preview
+./install.sh             # symlink; existing files go to ~/.dotfiles-backup/<timestamp>/
+```
+
+| Repo path | Linked to |
+|---|---|
+| `zsh/zshrc`, `zsh/fzf.zsh` | `~/.zshrc`, `~/.fzf.zsh` |
+| `bash/bashrc`, `bash/profile`, `bash/fzf.bash` | `~/.bashrc`, `~/.profile`, `~/.fzf.bash` |
+| `git/gitconfig`, `git/ignore` | `~/.gitconfig`, `~/.config/git/ignore` |
+| `ohmyposh/*` | `~/.config/ohmyposh/` |
+| `gh/config.yml` | `~/.config/gh/config.yml` |
+| `htop/htoprc` | `~/.config/htop/htoprc` |
+| `vscode/keybindings.json` | `~/.config/Code/User/keybindings.json` |
+| `yarn/yarnrc.yml` | `~/.yarnrc.yml` |
+
+Private or machine-specific aliases and env vars go in `~/.zshrc.local`, which `.zshrc` sources and git doesn't track.
+
+See [`packages.txt`](packages.txt) for tools to install on a new machine.

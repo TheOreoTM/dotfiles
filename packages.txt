@@ -1,0 +1,37 @@
+# Manually installed tools (Ubuntu on WSL2). Captured 2026-10-30.
+# Base-system packages from the Ubuntu image are omitted.
+
+## apt  (sudo apt install ...)
+zsh
+gh
+keychain
+zoxide
+nmap
+ffmpeg
+unzip
+cargo
+nodejs
+npm
+docker-compose
+
+## Installed outside apt
+go             # 1.23.0, tarball extracted to /usr/local/go (GOROOT)
+node           # v22.15.0 in /usr/local/bin
+oh-my-posh     # /usr/local/bin/oh-my-posh — prompt (theme: ~/.config/ohmyposh/zen.toml)
+fzf            # git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
+zinit          # auto-cloned by .zshrc on first launch
+godot          # 4.5 beta, binary at /usr/local/bin/godot
+opencode       # ~/.opencode/bin (curl -fsSL https://opencode.ai/install | bash)
+neovim         # aliased as `vim` in .zshrc but NOT currently installed
+
+## npm global  (npm i -g ...)
+@anthropic-ai/claude-code
+@openai/codex
+@sapphire/cli
+pnpm
+
+## go install
+golang.org/x/tools/gopls@latest
+github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+honnef.co/go/tools/cmd/staticcheck@latest
