@@ -22,7 +22,6 @@ fzf            # git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf 
 zinit          # auto-cloned by .zshrc on first launch
 godot          # 4.5 beta, binary at /usr/local/bin/godot
 opencode       # ~/.opencode/bin (curl -fsSL https://opencode.ai/install | bash)
-neovim         # optional; .zshrc aliases vim -> nvim only when nvim is installed
 
 ## npm global  (npm i -g ...)
 @anthropic-ai/claude-code
