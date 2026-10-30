@@ -70,7 +70,7 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 # Aliases
 alias ls='ls --color'
-alias vim='nvim'
+command -v nvim >/dev/null && alias vim='nvim'
 alias c='clear'
 alias rzi="rm -rf **/*Zone.Identifier"
 
