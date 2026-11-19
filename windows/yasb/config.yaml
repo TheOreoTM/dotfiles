@@ -91,9 +91,16 @@ widgets:
       show_thumbnail: false
       controls_hide: true
       max_field_size:
-        label: 24
+        label: 30
         label_alt: 40
         truncate_whole_label: false
+      scrolling_label:
+        enabled: true
+        update_interval_ms: 33
+        style: "left"
+        separator: "   ✧   "
+        label_padding: 1
+        always_scroll: false
       callbacks:
         on_left: "toggle_media_menu"
         on_middle: "toggle_play_pause"

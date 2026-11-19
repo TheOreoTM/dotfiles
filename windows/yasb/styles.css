@@ -136,21 +136,23 @@
 .audio-menu .apps-container .app-volume .app-icon-container { min-width: 36px; min-height: 36px; max-height: 36px; border-radius: 6px; }
 .audio-menu .apps-container .app-volume .app-icon-container:hover { background-color: rgba(185, 167, 239, 0.12); }
 
-/* media menu */
+/* media menu — Edgerunners edition */
 .media-menu { min-width: 380px; padding: 6px 4px; }
 .media-menu .thumbnail { margin-right: 6px; }
 .media-menu .title { color: #e4e1f2; font-size: 15px; font-weight: 600; margin-top: 2px; }
 .media-menu .artist { color: #f2b866; font-size: 13px; }
-.media-menu .source { color: #7c7a95; font-size: 11px; padding: 2px 8px; border-radius: 8px; background-color: rgba(185, 167, 239, 0.10); }
-.media-menu .source.spotify { color: #9fd4a3; }
+.media-menu .source { color: #ff6fae; font-size: 11px; padding: 2px 8px; border-radius: 8px; background-color: rgba(255, 111, 174, 0.12); }
 .media-menu .btn { font-family: 'Segoe Fluent Icons'; background: transparent; border: none; color: #e4e1f2; font-size: 16px; min-width: 32px; min-height: 32px; border-radius: 16px; }
-.media-menu .btn:hover { background-color: rgba(185, 167, 239, 0.18); }
-.media-menu .btn.play { background-color: #b9a7ef; color: #16161f; }
+.media-menu .btn:hover { background-color: rgba(94, 230, 240, 0.16); color: #5ee6f0; }
+.media-menu .btn.play { background-color: #ff6fae; color: #16161f; }
+.media-menu .btn.play:hover { background-color: #5ee6f0; color: #16161f; }
 .media-menu .btn.disabled { color: #4a4860; }
 .media-menu .playback-time { color: #7c7a95; font-size: 11px; }
+.media-menu .playback-time.current { color: #5ee6f0; }
 .media-menu .progress-slider::groove { background: #2a2a3c; height: 4px; border-radius: 2px; }
-.media-menu .progress-slider::sub-page { background: #b9a7ef; border-radius: 2px; }
-.media-menu .progress-slider::handle { background: #e4e1f2; width: 10px; height: 10px; border-radius: 5px; margin: -3px 0; }
+.media-menu .progress-slider::sub-page { background: #ff6fae; border-radius: 2px; }
+.media-menu .progress-slider::handle { background: #5ee6f0; width: 10px; height: 10px; border-radius: 5px; margin: -3px 0; }
+.media-menu .progress-slider::handle:hover { background: #e4e1f2; }
 
 /* calendar */
 .clock-popup.calendar { min-width: 420px; padding: 8px; }
