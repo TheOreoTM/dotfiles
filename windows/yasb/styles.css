@@ -55,8 +55,13 @@
 /* right: stats */
 .cpu-widget .label, .memory-widget .label,
 .wifi-widget .label, .volume-widget .label { color: #c9c5dc; }
-.cpu-widget .label.status-high, .memory-widget .label.status-high,
-.cpu-widget .label.status-critical, .memory-widget .label.status-critical { color: #ff6fae; }
+.cpu-widget .label.status-low, .cpu-widget .label.status-medium, .cpu-widget .label.status-high,
+.memory-widget .label.status-low, .memory-widget .label.status-medium, .memory-widget .label.status-high { color: #c9c5dc; }
+.cpu-widget .icon.status-low, .cpu-widget .icon.status-medium, .cpu-widget .icon.status-high,
+.memory-widget .icon.status-low, .memory-widget .icon.status-medium, .memory-widget .icon.status-high { color: #b9a7ef; }
+/* only really high load turns Edgerunners pink */
+.cpu-widget .label.status-critical, .memory-widget .label.status-critical,
+.cpu-widget .icon.status-critical, .memory-widget .icon.status-critical { color: #ff6fae; }
 .volume-widget .label.muted, .volume-widget .icon.muted { color: #7c7a95; }
 
 .systray { padding: 0 6px; }
