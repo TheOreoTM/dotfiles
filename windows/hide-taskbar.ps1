@@ -48,6 +48,18 @@ public static class JeTaskbar {
     static extern bool ShowWindow(IntPtr hWnd, int cmd);
     [DllImport("shell32.dll")]
     static extern UIntPtr SHAppBarMessage(uint msg, ref APPBARDATA data);
+    [DllImport("gdi32.dll")]
+    static extern IntPtr CreateRectRgn(int l, int t, int r, int b);
+    [DllImport("user32.dll")]
+    static extern int SetWindowRgn(IntPtr hWnd, IntPtr hRgn, bool redraw);
+
+    // An empty window region means nothing is drawn and nothing can be clicked,
+    // so even when auto-hide slides the taskbar in, it stays invisible and
+    // clicks fall through. A null region restores the normal shape.
+    static void Apply(IntPtr h, bool show) {
+        SetWindowRgn(h, show ? IntPtr.Zero : CreateRectRgn(0, 0, 0, 0), true);
+        ShowWindow(h, show ? 5 : 0);
+    }
 
     const uint ABM_GETSTATE = 4, ABM_SETSTATE = 10;
     const int ABS_AUTOHIDE = 1;
@@ -69,12 +81,12 @@ public static class JeTaskbar {
         IntPtr main = FindWindowEx(IntPtr.Zero, IntPtr.Zero, "Shell_TrayWnd", null);
         if (main != IntPtr.Zero) {
             if (!show) SetAutoHide(main, true);
-            ShowWindow(main, show ? 5 : 0);
+            Apply(main, show);
             n++;
         }
         IntPtr s = IntPtr.Zero;
         while ((s = FindWindowEx(IntPtr.Zero, s, "Shell_SecondaryTrayWnd", null)) != IntPtr.Zero) {
-            ShowWindow(s, show ? 5 : 0);
+            Apply(s, show);
             n++;
         }
         return n;
