@@ -1,7 +1,7 @@
 # Setup fzf
 # ---------
-if [[ ! "$PATH" == *$HOME/.fzf/bin* ]]; then
-  PATH="${PATH:+${PATH}:}$HOME/.fzf/bin"
+if [[ ! "$PATH" == */home/oreo/.fzf/bin* ]]; then
+  PATH="${PATH:+${PATH}:}/home/oreo/.fzf/bin"
 fi
 
 eval "$(fzf --bash)"
