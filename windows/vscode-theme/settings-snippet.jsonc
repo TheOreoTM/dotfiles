@@ -1,0 +1,12 @@
+// Paste into VS Code user settings (Ctrl+Shift+P → "Preferences: Open User Settings (JSON)")
+{
+  "workbench.colorTheme": "Journey's Edge",
+  "editor.fontFamily": "'Maple Mono NF', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+  "terminal.integrated.fontFamily": "'Maple Mono NF'",
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.bracketPairColorization.enabled": true,
+  "window.titleBarStyle": "custom"
+}

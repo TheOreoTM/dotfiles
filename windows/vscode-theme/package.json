@@ -1,0 +1,18 @@
+{
+  "name": "journeys-edge-theme",
+  "displayName": "Journey's Edge",
+  "description": "Ink navy, lavender and lantern amber, with small Edgerunners accents.",
+  "version": "0.1.0",
+  "publisher": "theoreotm",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Journey's Edge",
+        "uiTheme": "vs-dark",
+        "path": "./themes/journeys-edge-color-theme.json"
+      }
+    ]
+  }
+}
