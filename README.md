@@ -32,6 +32,10 @@ New-Item -ItemType Directory -Force "$HOME\.config\yasb" | Out-Null
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\yasb\*" "$HOME\.config\yasb\" -Force
 # Flow Launcher theme
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\flow-launcher\*.xaml" "$env:APPDATA\FlowLauncher\Themes\" -Force
+# Hide the Windows taskbar (YASB replaces it); -Show / -Unregister to undo
+New-Item -ItemType Directory -Force "$HOME\.config\journeys-edge" | Out-Null
+Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\hide-taskbar.ps1" "$HOME\.config\journeys-edge\" -Force
+powershell -ExecutionPolicy Bypass -File "$HOME\.config\journeys-edge\hide-taskbar.ps1" -Register
 # Starship prompt for PowerShell
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
 ```
