@@ -137,13 +137,23 @@ widgets:
     type: "yasb.systray.SystrayWidget"
     options:
       class_name: "systray"
-      label_collapsed: "‹"
-      label_expanded: "›"
+      label_collapsed: "\uf077"
+      label_expanded: "\uf078"
       label_position: "left"
       icon_size: 15
       pin_click_modifier: "alt"
-      show_unpinned: true
+      show_unpinned: false
       show_unpinned_button: true
+      show_in_popup: true
+      icons_per_row: 5
+      popup:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#2a2a3c"
+        alignment: "center"
+        direction: "up"
+        offset_top: 8
       use_hook: true
 
   cpu:

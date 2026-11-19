@@ -69,6 +69,10 @@
 .systray .unpinned-visibility-btn:hover { color: #b9a7ef; }
 .systray .button { padding: 0 3px; border-radius: 4px; }
 .systray .button:hover { background-color: #2a2a3c; }
+.systray-popup { background-color: rgba(30, 30, 43, 0.94); }
+.systray-popup-container { padding: 6px; }
+.systray-popup .button { padding: 6px; border-radius: 6px; }
+.systray-popup .button:hover { background-color: rgba(185, 167, 239, 0.18); }
 
 /* ───────── popups ───────── */
 .home-menu, .media-menu, .wifi-menu, .audio-menu, .clock-popup, .cpu-popup, .memory-popup {
