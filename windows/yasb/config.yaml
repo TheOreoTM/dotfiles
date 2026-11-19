@@ -1,4 +1,4 @@
-# Journey's Edge — YASB bar
+# Journey's Edge — YASB bar (top)
 # Lives in ~/dotfiles/windows/yasb; copy to C:\Users\<you>\.config\yasb\ (see README).
 watch_stylesheet: true
 watch_config: true
@@ -20,7 +20,7 @@ bars:
     screens: ["primary"]
     class_name: "yasb-bar"
     alignment:
-      position: "bottom"
+      position: "top"
       align: "center"
     blur_effect:
       enabled: true
@@ -67,7 +67,7 @@ widgets:
       border_color: "#2a2a3c"
       offset_top: 8
       alignment: "left"
-      direction: "up"
+      direction: "down"
 
   taskbar:
     type: "yasb.taskbar.TaskbarWidget"
@@ -104,7 +104,7 @@ widgets:
         round_corners_type: "normal"
         border_color: "#2a2a3c"
         alignment: "center"
-        direction: "up"
+        direction: "down"
         offset_top: 8
         thumbnail_corner_radius: 10
         thumbnail_size: 96
@@ -125,7 +125,7 @@ widgets:
         round_corners_type: "normal"
         border_color: "#2a2a3c"
         alignment: "center"
-        direction: "up"
+        direction: "down"
         offset_top: 8
         show_week_numbers: false
         show_years: true
@@ -152,7 +152,7 @@ widgets:
         round_corners_type: "normal"
         border_color: "#2a2a3c"
         alignment: "center"
-        direction: "up"
+        direction: "down"
         offset_top: 8
       use_hook: true
 
@@ -203,7 +203,7 @@ widgets:
         round_corners_type: "normal"
         border_color: "#2a2a3c"
         alignment: "right"
-        direction: "up"
+        direction: "down"
         offset_top: 8
 
   volume:
@@ -223,7 +223,7 @@ widgets:
         round_corners_type: "normal"
         border_color: "#2a2a3c"
         alignment: "right"
-        direction: "up"
+        direction: "down"
       callbacks:
         on_left: "toggle_volume_menu"
         on_right: "toggle_mute"
