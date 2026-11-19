@@ -21,6 +21,7 @@ starship       # curl -sS https://starship.rs/install.sh | sh — prompt (theme:
 fzf            # git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
 zinit          # auto-cloned by .zshrc on first launch
 godot          # 4.5 beta, binary at /usr/local/bin/godot
+fnm            # curl -fsSL https://fnm.vercel.app/install | bash — Node version manager (~/.local/share/fnm)
 opencode       # ~/.opencode/bin (curl -fsSL https://opencode.ai/install | bash)
 
 ## npm global  (npm i -g ...)
