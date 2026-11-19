@@ -12,7 +12,7 @@
 .yasb-bar {
     background-color: rgba(22, 22, 31, 0.86);
     border-bottom: 1px solid #2a2a3c;
-    padding: 0 0 0 6px;  /* no right padding: close button sits in the corner */
+    padding: 0 6px;
 }
 
 .container-left, .container-center, .container-right { margin: 0; }
@@ -73,20 +73,6 @@
 .systray-popup-container { padding: 6px; }
 .systray-popup .button { padding: 6px; border-radius: 6px; }
 .systray-popup .button:hover { background-color: rgba(185, 167, 239, 0.18); }
-
-/* window controls — appear for maximized windows; close sits flush in the top-right corner */
-.window-controls-widget { padding: 0; margin: 0 0 0 6px; }
-.window-controls-widget .btn {
-    font-family: 'Maple Mono NF';
-    font-size: 14px;
-    color: #7c7a95;
-    background: transparent;
-    border: none;
-    min-width: 40px;
-    padding: 0;
-}
-.window-controls-widget .btn:hover { color: #e4e1f2; background-color: #2a2a3c; }
-.window-controls-widget .btn.close:hover { color: #16161f; background-color: #f2788c; }
 
 /* ───────── popups ───────── */
 .home-menu, .media-menu, .wifi-menu, .audio-menu, .clock-popup, .cpu-popup, .memory-popup {

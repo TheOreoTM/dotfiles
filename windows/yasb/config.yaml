@@ -46,7 +46,7 @@ bars:
     widgets:
       left: ["home", "taskbar"]
       center: ["media", "clock"]
-      right: ["systray", "cpu", "memory", "wifi", "volume", "window_controls"]
+      right: ["systray", "cpu", "memory", "wifi", "volume"]
 
 widgets:
   home:
@@ -227,17 +227,3 @@ widgets:
       callbacks:
         on_left: "toggle_volume_menu"
         on_right: "toggle_mute"
-
-  window_controls:
-    type: "yasb.window_controls.WindowControlsWidget"
-    options:
-      show_app_name: false
-      maximized_only: true
-      monitor_exclusive: true
-      buttons: ["minimize", "maximize", "close"]
-      button_labels:
-        minimize: "\ueaba"
-        maximize: "\ueab9"
-        restore: "\ueabb"
-        close: "\ueab8"
-      animation_duration: 120
