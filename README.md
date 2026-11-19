@@ -30,6 +30,8 @@ Windows apps can't follow symlinks into WSL, so these are copied, not linked. Fr
 # YASB bar
 New-Item -ItemType Directory -Force "$HOME\.config\yasb" | Out-Null
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\yasb\*" "$HOME\.config\yasb\" -Force
+# Flow Launcher theme
+Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\flow-launcher\*.xaml" "$env:APPDATA\FlowLauncher\Themes\" -Force
 # Starship prompt for PowerShell
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
 ```
