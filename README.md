@@ -22,4 +22,8 @@ cd ~/dotfiles
 
 Private or machine-specific aliases and env vars go in `~/.zshrc.local`, which `.zshrc` sources and git doesn't track.
 
+## Saving changes
+
+Run `dotsave` (alias for `scripts/dotsave`) to pick changed files with fzf, check them for secrets, commit and push. `dotsave -a` takes everything, `-m "msg"` sets the message, `-n` skips the push.
+
 See [`packages.txt`](packages.txt) for tools to install on a new machine.

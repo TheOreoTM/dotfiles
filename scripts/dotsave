@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# dotsave — review, safety-check, commit and push changes in ~/dotfiles.
+#
+# Usage:
+#   dotsave                 pick files with fzf (diff preview), then commit + push
+#   dotsave -a              take every changed file, no picker
+#   dotsave -m "message"    use this commit message instead of prompting
+#   dotsave -n              don't push after committing
+#   dotsave -h              show this help
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$DOTFILES"
+
+ALL=0; PUSH=1; MSG=""
+while getopts ":am:nh" opt; do
+  case "$opt" in
+    a) ALL=1 ;;
+    m) MSG="$OPTARG" ;;
+    n) PUSH=0 ;;
+    h) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "unknown option -$OPTARG (try -h)"; exit 1 ;;
+  esac
+done
+
+c_lav=$'\e[38;2;185;167;239m'; c_cyan=$'\e[38;2;94;230;240m'; c_pink=$'\e[38;2;255;111;174m'
+c_ok=$'\e[38;2;159;212;163m'; c_mist=$'\e[38;2;124;122;149m'; c_off=$'\e[0m'
+say()  { printf '%s%s%s\n' "$c_lav" "$*" "$c_off"; }
+warn() { printf '%s%s%s\n' "$c_pink" "$*" "$c_off"; }
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+mapfile -t changed < <(git status --porcelain | sed 's/^...//; s/.* -> //')
+
+if (( ${#changed[@]} == 0 )); then
+  printf '%snothing to save%s %s// ▸ %s%s\n' "$c_ok" "$c_off" "$c_mist" "$branch" "$c_off"
+  exit 0
+fi
+
+say "changed on ${c_cyan}▸ $branch${c_lav}:"
+git -c color.status=always status --short | sed 's/^/  /'
+echo
+
+# Choose files
+if (( ALL )) || ! command -v fzf >/dev/null; then
+  files=("${changed[@]}")
+else
+  mapfile -t files < <(printf '%s\n' "${changed[@]}" | fzf --multi --bind 'ctrl-a:select-all' \
+    --prompt='save ❯ ' --header='TAB select · CTRL-A all · ENTER confirm · ESC cancel' \
+    --preview 'git diff --color=always HEAD -- {} 2>/dev/null | head -200; git ls-files --error-unmatch {} >/dev/null 2>&1 || head -100 {}' \
+    --preview-window=right,65% \
+    --color='fg:#e4e1f2,hl:#b9a7ef,fg+:#e4e1f2,bg+:#2a2a3c,hl+:#5ee6f0,prompt:#b9a7ef,pointer:#ff6fae,marker:#5ee6f0,header:#7c7a95,border:#2a2a3c') || true
+fi
+(( ${#files[@]} == 0 )) && { warn "nothing selected, cancelled"; exit 0; }
+
+git add -- "${files[@]}"
+
+# Secret check on what's about to be committed
+patterns='(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(password|passwd|secret|api[_-]?key|token)[[:space:]]*[:=][[:space:]]*["'"'"']?[^[:space:]"'"'"']{8,})'
+if hits="$(git diff --cached -U0 -- "${files[@]}" | grep -E '^\+' | grep -iEn "$patterns")"; then
+  warn "⚠ possible secrets in what you're about to commit:"
+  printf '%s\n' "$hits" | sed 's/^/  /' | cut -c1-160
+  read -rp "${c_pink}commit anyway? [y/N] ${c_off}" ans
+  [[ "$ans" =~ ^[Yy]$ ]] || { git reset -q -- "${files[@]}"; warn "cancelled, nothing committed"; exit 1; }
+fi
+
+echo
+git -c color.diff=always diff --cached --stat | sed 's/^/  /'
+echo
+
+if [[ -z "$MSG" ]]; then
+  read -rp "${c_lav}message ❯ ${c_off}" MSG
+fi
+[[ -z "$MSG" ]] && MSG="Update ${files[*]}"
+
+git commit -q -m "$MSG"
+printf '%s✓ committed%s %s// ▸ %s%s\n' "$c_ok" "$c_off" "$c_mist" "$branch" "$c_off"
+
+if (( PUSH )); then
+  if git push -q 2>/dev/null || git push -q -u origin "$branch"; then
+    printf '%s✓ pushed%s\n' "$c_ok" "$c_off"
+  else
+    warn "push failed. Your commit is saved locally, try 'git push' later."
+  fi
+fi
