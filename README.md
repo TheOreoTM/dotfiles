@@ -36,8 +36,8 @@ Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\flow-launcher\*.xam
 New-Item -ItemType Directory -Force "$HOME\.config\journeys-edge" | Out-Null
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\hide-taskbar.ps1" "$HOME\.config\journeys-edge\" -Force
 powershell -ExecutionPolicy Bypass -File "$HOME\.config\journeys-edge\hide-taskbar.ps1" -Register
-# VS Code theme (unpacked extension), then pick "Journey's Edge" in Ctrl+K Ctrl+T
-Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\vscode-theme" "$HOME\.vscode\extensions\theoreotm.journeys-edge-theme-0.1.0" -Recurse -Force
+# VS Code theme, then pick "Journey's Edge" with Ctrl+K Ctrl+T
+code --install-extension "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\vscode-theme\journeys-edge-theme.vsix" --force
 # Starship prompt for PowerShell
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
 ```
