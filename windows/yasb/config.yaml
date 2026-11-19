@@ -91,8 +91,9 @@ widgets:
       show_thumbnail: false
       controls_hide: true
       max_field_size:
-        label: 28
+        label: 24
         label_alt: 40
+        truncate_whole_label: false
       callbacks:
         on_left: "toggle_media_menu"
         on_middle: "toggle_play_pause"
@@ -106,9 +107,11 @@ widgets:
         direction: "up"
         offset_top: 8
         thumbnail_corner_radius: 10
-        thumbnail_size: 110
+        thumbnail_size: 96
+        max_title_size: 34
+        max_artist_size: 30
         show_source: true
-        show_volume_slider: true
+        show_volume_slider: false
 
   clock:
     type: "yasb.clock.ClockWidget"
