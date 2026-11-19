@@ -140,7 +140,7 @@
 .media-menu { min-width: 380px; padding: 6px 4px; }
 .media-menu .thumbnail { margin-right: 6px; }
 .media-menu .title { color: #e4e1f2; font-size: 15px; font-weight: 600; margin-top: 2px; }
-.media-menu .artist { color: #f2b866; font-size: 13px; margin-top: -10px; }
+.media-menu .artist { color: #f2b866; font-size: 13px; }
 .media-menu .source { color: #7c7a95; font-size: 11px; padding: 2px 8px; border-radius: 8px; background-color: rgba(185, 167, 239, 0.10); }
 .media-menu .source.spotify { color: #9fd4a3; }
 .media-menu .btn { font-family: 'Segoe Fluent Icons'; background: transparent; border: none; color: #e4e1f2; font-size: 16px; min-width: 32px; min-height: 32px; border-radius: 16px; }
