@@ -17,7 +17,7 @@ docker-compose
 ## Installed outside apt
 go             # 1.23.0, tarball extracted to /usr/local/go (GOROOT)
 node           # v22.15.0 in /usr/local/bin
-oh-my-posh     # /usr/local/bin/oh-my-posh — prompt (theme: ~/.config/ohmyposh/zen.toml)
+starship       # curl -sS https://starship.rs/install.sh | sh — prompt (theme: ~/.config/starship.toml)
 fzf            # git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
 zinit          # auto-cloned by .zshrc on first launch
 godot          # 4.5 beta, binary at /usr/local/bin/godot

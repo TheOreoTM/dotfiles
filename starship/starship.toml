@@ -1,0 +1,61 @@
+# Journey's Edge — Starship prompt
+# Minimal two-line prompt: path, git branch (cyan, Edgerunners nod), status, lavender ❯
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "journeys_edge"
+
+format = """
+$directory$git_branch$git_status
+$character"""
+right_format = "$cmd_duration"
+
+[palettes.journeys_edge]
+ink      = "#16161f"
+dusk     = "#1e1e2b"
+slate    = "#2a2a3c"
+mist     = "#7c7a95"
+snow     = "#e4e1f2"
+lavender = "#b9a7ef"
+lantern  = "#f2b866"
+pink     = "#ff6fae"
+cyan     = "#5ee6f0"
+meadow   = "#9fd4a3"
+ember    = "#f2788c"
+
+[directory]
+style = "lavender"
+read_only_style = "ember"
+read_only = " 󰌾"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = ""
+style = "cyan"
+format = "[// ](mist)[▸ $branch]($style) "
+
+[git_status]
+style = "pink"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "="
+modified = "*"
+untracked = "?"
+staged = "+"
+deleted = "✘"
+renamed = "»"
+stashed = ""
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+
+[cmd_duration]
+min_time = 5000
+style = "lantern"
+format = "[$duration]($style)"
+
+[character]
+success_symbol = "[❯](lavender)"
+error_symbol = "[❯](ember)"
+vimcmd_symbol = "[❮](meadow)"

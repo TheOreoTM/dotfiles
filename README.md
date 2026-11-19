@@ -14,7 +14,7 @@ cd ~/dotfiles
 | `zsh/zshrc`, `zsh/fzf.zsh` | `~/.zshrc`, `~/.fzf.zsh` |
 | `bash/bashrc`, `bash/profile`, `bash/fzf.bash` | `~/.bashrc`, `~/.profile`, `~/.fzf.bash` |
 | `git/gitconfig`, `git/ignore` | `~/.gitconfig`, `~/.config/git/ignore` |
-| `ohmyposh/*` | `~/.config/ohmyposh/` |
+| `starship/starship.toml` | `~/.config/starship.toml` |
 | `gh/config.yml` | `~/.config/gh/config.yml` |
 | `htop/htoprc` | `~/.config/htop/htoprc` |
 | `vscode/keybindings.json` | `~/.config/Code/User/keybindings.json` |
