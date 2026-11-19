@@ -44,8 +44,8 @@ echo
 if (( ALL )) || ! command -v fzf >/dev/null; then
   files=("${changed[@]}")
 else
-  mapfile -t files < <(printf '%s\n' "${changed[@]}" | fzf --multi --bind 'ctrl-a:select-all' \
-    --prompt='save ❯ ' --header='TAB select · CTRL-A all · ENTER confirm · ESC cancel' \
+  mapfile -t files < <(printf '%s\n' "${changed[@]}" | fzf --multi --bind 'space:toggle,ctrl-a:select-all' \
+    --prompt='save ❯ ' --header='SPACE select · CTRL-A all · ENTER confirm · ESC cancel' \
     --preview 'git diff --color=always HEAD -- {} 2>/dev/null | head -200; git ls-files --error-unmatch {} >/dev/null 2>&1 || head -100 {}' \
     --preview-window=right,65% \
     --color='fg:#e4e1f2,hl:#b9a7ef,fg+:#e4e1f2,bg+:#2a2a3c,hl+:#5ee6f0,prompt:#b9a7ef,pointer:#ff6fae,marker:#5ee6f0,header:#7c7a95,border:#2a2a3c') || true
