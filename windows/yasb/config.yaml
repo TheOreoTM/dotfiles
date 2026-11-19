@@ -52,7 +52,7 @@ widgets:
   home:
     type: "yasb.home.HomeWidget"
     options:
-      label: "<span>\udb81\ude74</span>"
+      label: "<span>\udb82\udee2</span>"
       menu_list:
         - { title: "Home", path: "~" }
         - { title: "Downloads", path: "~\\Downloads" }
