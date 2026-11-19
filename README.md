@@ -22,6 +22,18 @@ cd ~/dotfiles
 
 Private or machine-specific aliases and env vars go in `~/.zshrc.local`, which `.zshrc` sources and git doesn't track.
 
+## Windows side (Journey's Edge rice)
+
+Windows apps can't follow symlinks into WSL, so these are copied, not linked. From PowerShell:
+
+```powershell
+# YASB bar
+New-Item -ItemType Directory -Force "$HOME\.config\yasb" | Out-Null
+Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\yasb\*" "$HOME\.config\yasb\" -Force
+# Starship prompt for PowerShell
+Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
+```
+
 ## Saving changes
 
 Run `dotsave` (alias for `scripts/dotsave`) to pick changed files with fzf, check them for secrets, commit and push. `dotsave -a` takes everything, `-m "msg"` sets the message, `-n` skips the push.

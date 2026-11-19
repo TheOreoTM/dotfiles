@@ -1,0 +1,101 @@
+/* Journey's Edge — YASB styles
+   ink #16161f · dusk #1e1e2b · slate #2a2a3c · mist #7c7a95 · snow #e4e1f2
+   lavender #b9a7ef · lantern #f2b866 · edge pink #ff6fae · neon cyan #5ee6f0
+   meadow #9fd4a3 · ember #f2788c */
+
+* {
+    font-family: 'Maple Mono NF';
+    font-size: 13px;
+    color: #e4e1f2;
+}
+
+.yasb-bar {
+    background-color: rgba(22, 22, 31, 0.86);
+    border-top: 1px solid #2a2a3c;
+    padding: 0 6px;
+}
+
+.container-left, .container-center, .container-right { margin: 0; }
+
+.widget {
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+}
+.widget .label { padding-left: 4px; }
+.widget .icon, .widget .label span { color: #b9a7ef; }
+
+/* ✦ home button */
+.home-widget { padding: 0 12px 0 8px; }
+.home-widget .label, .home-widget .icon { color: #b9a7ef; font-size: 16px; }
+.home-widget .label:hover, .home-widget .icon:hover { color: #5ee6f0; }
+
+/* open apps */
+.taskbar-widget { padding: 0 4px; }
+.taskbar-widget .app-container {
+    margin: 4px 2px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border-bottom: 2px solid transparent;
+}
+.taskbar-widget .app-container:hover { background-color: #2a2a3c; }
+.taskbar-widget .app-container.foreground {
+    background-color: rgba(185, 167, 239, 0.14);
+    border-bottom: 2px solid #5ee6f0;
+}
+.taskbar-widget .app-container.flashing { border-bottom: 2px solid #ff6fae; }
+.taskbar-widget .app-container.running.minimized { opacity: 0.5; }
+
+/* center: music + clock */
+.media-widget .label { color: #f2b866; }
+.media-widget .label span { color: #f2b866; }
+.clock-widget .label { color: #e4e1f2; font-weight: 500; }
+.clock-widget .label:hover { color: #b9a7ef; }
+
+/* right: stats */
+.cpu-widget .label, .memory-widget .label,
+.wifi-widget .label, .volume-widget .label { color: #c9c5dc; }
+.cpu-widget .label.status-high, .memory-widget .label.status-high,
+.cpu-widget .label.status-critical, .memory-widget .label.status-critical { color: #ff6fae; }
+.volume-widget .label.muted, .volume-widget .icon.muted { color: #7c7a95; }
+
+.systray { padding: 0 6px; }
+.systray .unpinned-visibility-btn { color: #7c7a95; border: none; background: transparent; }
+.systray .unpinned-visibility-btn:hover { color: #b9a7ef; }
+.systray .button { padding: 0 3px; border-radius: 4px; }
+.systray .button:hover { background-color: #2a2a3c; }
+
+/* popups */
+.home-menu, .media-menu, .wifi-menu, .audio-menu, .clock-popup.calendar, .cpu-popup, .memory-popup {
+    background-color: rgba(30, 30, 43, 0.92);
+}
+.home-menu .menu-item { padding: 6px 14px; border-radius: 6px; }
+.home-menu .menu-item:hover { background-color: rgba(185, 167, 239, 0.18); color: #e4e1f2; }
+.home-menu .separator { background-color: #2a2a3c; max-height: 1px; margin: 4px 8px; }
+
+.clock-popup.calendar .calendar-table::item:selected {
+    background-color: #b9a7ef;
+    color: #16161f;
+    border-radius: 6px;
+}
+.clock-popup.calendar .day-label, .clock-popup.calendar .date-label { color: #b9a7ef; }
+.clock-popup.calendar .month-label, .clock-popup.calendar .year-label { color: #7c7a95; }
+
+.media-menu .title { color: #e4e1f2; font-size: 14px; }
+.media-menu .artist { color: #f2b866; }
+.media-menu .source { color: #7c7a95; }
+.media-menu .progress-slider::groove { background: #2a2a3c; height: 4px; border-radius: 2px; }
+.media-menu .progress-slider::handle { background: #b9a7ef; width: 10px; border-radius: 5px; margin: -3px 0; }
+
+.audio-menu .system-volume-container .volume-slider::groove { background: #2a2a3c; height: 4px; border-radius: 2px; }
+.audio-menu .system-volume-container .volume-slider::handle { background: #b9a7ef; width: 12px; border-radius: 6px; margin: -4px 0; }
+.audio-menu .audio-container .device:hover,
+.audio-menu .audio-container .device.selected { background-color: rgba(185, 167, 239, 0.18); }
+
+.wifi-menu .wifi-item:hover { background-color: rgba(185, 167, 239, 0.12); }
+.wifi-menu .wifi-item[active=true] .name { color: #b9a7ef; }
+
+.cpu-popup .cpu-graph, .memory-popup .memory-graph { color: #b9a7ef; }
+
+.context-menu { background-color: #1e1e2b; border: 1px solid #2a2a3c; }
+.context-menu::item:selected { background-color: rgba(185, 167, 239, 0.18); }

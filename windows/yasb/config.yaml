@@ -1,0 +1,214 @@
+# Journey's Edge — YASB bar
+# Lives in ~/dotfiles/windows/yasb; copy to C:\Users\<you>\.config\yasb\ (see README).
+watch_stylesheet: true
+watch_config: true
+debug: false
+update_check: true
+
+tooltip:
+  offset: 6
+  blur_effect:
+    enabled: true
+    dark_mode: true
+    round_corners: true
+    round_corners_type: "small"
+    border_color: "#2a2a3c"
+
+bars:
+  journeys-edge:
+    enabled: true
+    screens: ["primary"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "bottom"
+      align: "center"
+    blur_effect:
+      enabled: true
+      dark_mode: true
+      round_corners: false
+      border_color: "None"
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 34
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    animation:
+      enabled: true
+      duration: 300
+      type: "fade"
+    widgets:
+      left: ["home", "taskbar"]
+      center: ["media", "clock"]
+      right: ["systray", "cpu", "memory", "wifi", "volume"]
+
+widgets:
+  home:
+    type: "yasb.home.HomeWidget"
+    options:
+      label: "<span>✦</span>"
+      menu_list:
+        - { title: "Home", path: "~" }
+        - { title: "Downloads", path: "~\\Downloads" }
+        - { title: "Wallpapers", path: "~\\Pictures\\Wallpapers" }
+        - { separator: true }
+        - { title: "Settings", uri: "ms-settings:" }
+      system_menu: true
+      power_menu: true
+      blur: true
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "#2a2a3c"
+      offset_top: 8
+      alignment: "left"
+      direction: "up"
+
+  taskbar:
+    type: "yasb.taskbar.TaskbarWidget"
+    options:
+      icon_size: 16
+      tooltip: true
+      monitor_exclusive: false
+      animation:
+        enabled: true
+        duration: 200
+      title_label:
+        enabled: false
+
+  media:
+    type: "yasb.media.MediaWidget"
+    options:
+      label: "<span>♪</span> {title}{s}{artist}"
+      label_alt: "<span>♪</span> {title}"
+      separator: " · "
+      hide_empty: true
+      show_thumbnail: false
+      controls_hide: true
+      max_field_size:
+        label: 28
+        label_alt: 40
+      callbacks:
+        on_left: "toggle_media_menu"
+        on_middle: "toggle_play_pause"
+        on_right: "toggle_label"
+      media_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#2a2a3c"
+        alignment: "center"
+        direction: "up"
+        offset_top: 8
+        thumbnail_corner_radius: 10
+        thumbnail_size: 110
+        show_source: true
+        show_volume_slider: true
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%a %d %b  //  %H:%M}"
+      label_alt: "{%A, %d %B %Y  //  %H:%M:%S}"
+      update_interval: 1000
+      calendar:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#2a2a3c"
+        alignment: "center"
+        direction: "up"
+        offset_top: 8
+        show_week_numbers: false
+        show_years: true
+      callbacks:
+        on_left: "toggle_calendar"
+        on_right: "toggle_label"
+
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: "‹"
+      label_expanded: "›"
+      label_position: "left"
+      icon_size: 15
+      pin_click_modifier: "alt"
+      show_unpinned: true
+      show_unpinned_button: true
+      use_hook: true
+
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "<span>\uf4bc</span> {info[percent][total]}%"
+      label_alt: "<span>\uf4bc</span> {info[freq][current]} MHz"
+      update_interval: 2000
+      cpu_thresholds:
+        low: 25
+        medium: 50
+        high: 85
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: "<span>\udb80\udf5b</span> {virtual_mem_percent}%"
+      label_alt: "<span>\udb80\udf5b</span> {virtual_mem_free} free"
+      update_interval: 5000
+      memory_thresholds:
+        low: 25
+        medium: 50
+        high: 85
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options:
+      label: "<span>{wifi_icon}</span>"
+      label_alt: "<span>{wifi_icon}</span> {wifi_name}"
+      ethernet_label: "<span>{wifi_icon}</span>"
+      ethernet_label_alt: "<span>{wifi_icon}</span> {ip_addr}"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+      menu_config:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#2a2a3c"
+        alignment: "right"
+        direction: "up"
+        offset_top: 8
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "<span>{icon}</span> {level}"
+      label_alt: "{level}"
+      icons:
+        "muted": "\ueee8"
+        "10": "\uf026"
+        "30": "\uf027"
+        "60": "\uf027"
+        "100": "\uf028"
+      audio_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#2a2a3c"
+        alignment: "right"
+        direction: "up"
+      callbacks:
+        on_left: "toggle_volume_menu"
+        on_right: "toggle_mute"
