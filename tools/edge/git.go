@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"syscall"
 
 	"github.com/charmbracelet/huh"
 )
@@ -281,8 +282,9 @@ func cmdPull([]string) int {
 		markReload()
 		note("zshrc changed — reloading your shell")
 	}
+	rebuilt := false
 	if strings.Contains(changed, "tools/edge/") {
-		rebuildSelf()
+		rebuilt = rebuildSelf()
 	}
 	if isWSL() {
 		if w, err := windows(); err == nil {
@@ -293,6 +295,10 @@ func cmdPull([]string) int {
 					names = append(names, p.Item.Name)
 				}
 				if confirm("update windows copies too? ("+strings.Join(names, ", ")+")", true) {
+					if rebuilt {
+						// this process is still the old edge; let the fresh build do the sync
+						execSelf("sync")
+					}
 					return cmdSync(nil)
 				}
 			}
@@ -316,16 +322,27 @@ func cmdLinkQuiet() {
 	}
 }
 
-func rebuildSelf() {
+func selfPath() string {
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, ".local", "bin", "edge")
+}
+
+func rebuildSelf() bool {
 	if !have("go") {
 		warn("edge itself changed but Go isn't installed here — not rebuilt")
-		return
+		return false
 	}
 	step("edge itself changed — rebuilding")
-	home, _ := os.UserHomeDir()
-	if err := runLive(repo("tools", "edge"), "go", "build", "-o", filepath.Join(home, ".local", "bin", "edge"), "."); err != nil {
+	if err := runLive(repo("tools", "edge"), "go", "build", "-o", selfPath(), "."); err != nil {
 		fail("rebuild failed")
-		return
+		return false
 	}
 	ok("rebuilt")
+	return true
+}
+
+// execSelf replaces this process with the freshly built edge (only returns if that fails)
+func execSelf(args ...string) {
+	bin := selfPath()
+	_ = syscall.Exec(bin, append([]string{bin}, args...), os.Environ())
 }
