@@ -166,12 +166,16 @@ if [ -d "$FNM_PATH" ]; then
   eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 
-# ccode: pick a project (ranked by zoxide: most-used, most-recent first) and start Claude Code in it.
+# ccode: pick a project (zoxide's most-used/most-recent first, then any git repo under ~) and start Claude Code in it.
 # `ccode <dir>` skips the picker. Esc in the picker leaves you in a normal shell.
 ccode() {
   local dir="$1"
   if [[ -z "$dir" ]]; then
-    dir=$(zoxide query -l 2>/dev/null | grep -vx "$HOME" | sed "s|^$HOME|~|" |
+    # zoxide's ranking first, then every git repo up to 3 folders deep under ~ (so new projects show up too)
+    dir=$( { zoxide query -l 2>/dev/null
+             find "$HOME" -maxdepth 4 \( -name node_modules -o -name .cache -o -name .local -o -name go \) -prune \
+                  -o -type d -name .git -print 2>/dev/null | sed 's|/\.git$||'
+           } | grep -vx "$HOME" | awk '!seen[$0]++' | sed "s|^$HOME|~|" |
       fzf --prompt='project ❯ ' --header='enter: claude here · esc: plain shell' \
           --height=50% --reverse --border=rounded \
           --preview 'd={}; d=${d/#\~/$HOME}; git -C "$d" log --oneline -5 2>/dev/null; echo; ls -A "$d" | head -25' \
