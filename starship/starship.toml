@@ -1,5 +1,5 @@
 # Journey's Edge — Starship prompt
-# Minimal two-line prompt: shell badge (cyan Windows logo in PowerShell, amber Ubuntu logo in WSL), path, git branch (cyan, Edgerunners nod), status, lavender ❯
+# Minimal two-line prompt: shell badge (cyan Windows logo in PowerShell, pink hexagon in WSL), path, git branch (cyan, Edgerunners nod), status, lavender ❯
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
@@ -71,6 +71,6 @@ format = "[$symbol]($style) "
 [custom.wsl]
 os = "linux"
 when = true
-symbol = "\uf31b"
-style = "lantern"
+symbol = "\U000F02D9"
+style = "pink"
 format = "[$symbol]($style) "
