@@ -39,6 +39,16 @@ code --install-extension "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\vsco
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
 ```
 
+## Launch hotkeys (PowerToys Keyboard Manager → Remap a shortcut → Run Program, "If running: Start another", window: Normal)
+
+| keys | app | arguments |
+|---|---|---|
+| Ctrl+Alt+T | `%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe` | |
+| Ctrl+Alt+C | `%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe` | `-p "Claude Code"` (Terminal profile running `wsl.exe -d Ubuntu --cd ~ -- env JE_CCODE=1 zsh -i` → `ccode` picker) |
+| Ctrl+Alt+V | `%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe` | |
+
+Windows won't put a new window over a full-screen app, so over a game/F11 window they open behind. Don't set PowerToys' window option to Maximized for wt.exe: it opens invisible windows that pile up and keep WSL awake.
+
 ## edge — the dotfiles CLI
 
 `edge` (Go + Charm, source in `tools/edge`) does the day-to-day: run `edge` for a menu, or
