@@ -75,6 +75,24 @@ alias c='clear'
 alias rzi="rm -rf **/*Zone.Identifier"
 alias dotsave="$HOME/dotfiles/scripts/dotsave"
 
+# fastfetch: on this PC, show the wallpaper that matches the time of day (same slots as the
+# Windows wallpaper switcher). Elsewhere (e.g. the VPS) it falls back to the pixel-star logo.
+JE_WALLS="/mnt/c/Users/Ilan/Pictures/Wallpapers"
+fastfetch() {
+  local h=$(( 10#$(date +%H) * 60 + 10#$(date +%M) )) slot
+  if   (( h >= 1170 || h < 300 )); then slot=4-night
+  elif (( h >= 990 ));             then slot=3-evening
+  elif (( h >= 720 ));             then slot=2-afternoon
+  else                                  slot=1-morning
+  fi
+  if [[ -f "$JE_WALLS/$slot.jpg" && -n "$WT_SESSION" ]]; then
+    command fastfetch --logo "$JE_WALLS/$slot.jpg" --logo-type sixel \
+      --logo-width 34 --logo-height 9 --logo-preserve-aspect-ratio true "$@"
+  else
+    command fastfetch "$@"
+  fi
+}
+
 # Shell integrations
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 unalias zi

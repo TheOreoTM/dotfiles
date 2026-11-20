@@ -14,6 +14,8 @@ nodejs
 npm
 docker-compose
 btop           # themed system monitor
+imagemagick    # lets fastfetch draw the wallpaper logo (sixel)
+chafa
 fastfetch      # via ppa:zhangsongcui3371/fastfetch (Ubuntu repo version is old)
 
 ## Installed outside apt
