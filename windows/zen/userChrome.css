@@ -1,0 +1,55 @@
+/* Journey's Edge — Zen browser chrome
+   Lives in: %APPDATA%\zen\Profiles\<profile>\chrome\userChrome.css
+   Needs about:config toolkit.legacyUserProfileCustomizations.stylesheets = true
+   Revert: delete this file (or restore userChrome.css.bak) and restart Zen */
+
+:root {
+  --je-ink: #16161f;
+  --je-lavender: #b9a7ef;
+  --je-text: #d9d5ea;
+  --je-mist: #8a85a3;
+}
+
+/* Maple Mono for the browser UI (tabs, URL bar, menus) */
+#navigator-toolbox,
+#tabbrowser-tabs,
+#urlbar,
+menupopup,
+panel {
+  font-family: "Maple Mono NF", "Maple Mono", sans-serif !important;
+}
+
+/* Tabs: soft hover, lavender wash + left edge on the selected tab */
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: rgba(185, 167, 239, 0.08) !important;
+}
+.tabbrowser-tab[selected] .tab-background {
+  background-color: rgba(185, 167, 239, 0.16) !important;
+  box-shadow: inset 2px 0 0 var(--je-lavender) !important;
+}
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--je-text) !important;
+}
+.tabbrowser-tab:not([selected]) .tab-label {
+  color: var(--je-mist) !important;
+}
+
+/* URL bar: ink background, lavender ring when focused */
+#urlbar-background {
+  background-color: rgba(22, 22, 31, 0.92) !important;
+}
+#urlbar[focused] #urlbar-background,
+#urlbar[open] #urlbar-background {
+  border: 1px solid rgba(185, 167, 239, 0.45) !important;
+}
+.urlbarView-row[selected] {
+  background-color: rgba(185, 167, 239, 0.16) !important;
+}
+
+/* Menus and popups match YASB / Flow */
+menupopup,
+panel {
+  --panel-background: var(--je-ink) !important;
+  --panel-border-color: #2a2a3c !important;
+  --menuitem-hover-background-color: rgba(185, 167, 239, 0.14) !important;
+}
