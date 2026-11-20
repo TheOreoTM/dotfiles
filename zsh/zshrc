@@ -162,6 +162,29 @@ if [ -d "$FNM_PATH" ]; then
   eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 
+# ccode: pick a project (ranked by zoxide: most-used, most-recent first) and start Claude Code in it.
+# `ccode <dir>` skips the picker. Esc in the picker leaves you in a normal shell.
+ccode() {
+  local dir="$1"
+  if [[ -z "$dir" ]]; then
+    dir=$(zoxide query -l 2>/dev/null | grep -vx "$HOME" | sed "s|^$HOME|~|" |
+      fzf --prompt='project ❯ ' --header='enter: claude here · esc: plain shell' \
+          --height=50% --reverse --border=rounded \
+          --preview 'd={}; d=${d/#\~/$HOME}; git -C "$d" log --oneline -5 2>/dev/null; echo; ls -A "$d" | head -25' \
+          --preview-window=right,55% \
+          --color='fg:#e4e1f2,hl:#b9a7ef,fg+:#e4e1f2,bg+:#2a2a3c,hl+:#5ee6f0,prompt:#b9a7ef,pointer:#ff6fae,header:#7c7a95,border:#2a2a3c,info:#7c7a95') || return 0
+    dir="${dir/#\~/$HOME}"
+  fi
+  cd "$dir" && claude
+}
+
+# The "Claude Code" Terminal profile starts zsh with JE_CCODE=1: skip fastfetch, open the picker
+if [[ -n "$JE_CCODE" ]]; then
+  unset JE_CCODE
+  export JE_FETCHED=1
+  ccode
+fi
+
 # Show fastfetch when a new terminal tab opens (not in VS Code's terminal or nested shells)
 if [[ -o interactive && "$TERM_PROGRAM" != vscode && -z "$JE_FETCHED" ]]; then
   export JE_FETCHED=1
