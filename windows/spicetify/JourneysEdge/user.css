@@ -1,0 +1,13 @@
+/* Journey's Edge — small touches on top of the colour scheme.
+   Font: Spotify's own font is kept on purpose. To use Maple Mono instead, uncomment: */
+/* body, button, input { font-family: "Maple Mono NF", sans-serif !important; } */
+
+/* Thin border between the player bar and the rest, like YASB */
+.Root__now-playing-bar {
+  border-top: 1px solid #2a2a3c;
+}
+
+/* Text selection in lavender */
+::selection {
+  background-color: rgba(185, 167, 239, 0.35);
+}
