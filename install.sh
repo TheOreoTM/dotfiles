@@ -20,6 +20,7 @@ LINKS=(
   "starship/starship.toml|$HOME/.config/starship.toml"
   "fastfetch/config.jsonc|$HOME/.config/fastfetch/config.jsonc"
   "fastfetch/logo.txt|$HOME/.config/fastfetch/logo.txt"
+  "btop/journeys-edge.theme|$HOME/.config/btop/themes/journeys-edge.theme"
   "gh/config.yml|$HOME/.config/gh/config.yml"
   "htop/htoprc|$HOME/.config/htop/htoprc"
   "vscode/keybindings.json|$HOME/.config/Code/User/keybindings.json"
