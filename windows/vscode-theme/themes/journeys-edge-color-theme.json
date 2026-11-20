@@ -192,7 +192,7 @@
         "keyword.control"
       ],
       "settings": {
-        "foreground": "#b9a7ef"
+        "foreground": "#b39dff"
       }
     },
     {
@@ -213,7 +213,7 @@
         "punctuation.definition.string"
       ],
       "settings": {
-        "foreground": "#9fd4a3"
+        "foreground": "#8fe3a0"
       }
     },
     {
@@ -243,7 +243,7 @@
         "meta.function-call entity.name.function"
       ],
       "settings": {
-        "foreground": "#8fb4f0"
+        "foreground": "#7cb4ff"
       }
     },
     {
@@ -266,7 +266,7 @@
         "meta.definition.variable"
       ],
       "settings": {
-        "foreground": "#e4e1f2"
+        "foreground": "#d9d5ea"
       }
     },
     {
@@ -286,7 +286,7 @@
         "variable.language.self"
       ],
       "settings": {
-        "foreground": "#b9a7ef",
+        "foreground": "#b39dff",
         "fontStyle": "italic"
       }
     },
@@ -306,7 +306,7 @@
         "entity.name.tag"
       ],
       "settings": {
-        "foreground": "#b9a7ef"
+        "foreground": "#b39dff"
       }
     },
     {
@@ -421,7 +421,7 @@
         "support.type.property-name.json"
       ],
       "settings": {
-        "foreground": "#b9a7ef"
+        "foreground": "#b39dff"
       }
     },
     {
@@ -444,8 +444,8 @@
     "type": "#f2b866",
     "interface": "#f2b866",
     "class": "#f2b866",
-    "function": "#8fb4f0",
-    "method": "#8fb4f0",
+    "function": "#7cb4ff",
+    "method": "#7cb4ff",
     "namespace": "#f2b866",
     "variable.readonly": "#e9d7ff",
     "*.deprecated": {
