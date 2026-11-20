@@ -46,7 +46,8 @@ Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$H
 | Ctrl+Alt+T | `%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe` | |
 | Ctrl+Alt+C | `%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe` | `-p "Claude Code"` (Terminal profile running `wsl.exe -d Ubuntu --cd ~ -- env JE_CCODE=1 zsh -i` → `ccode` picker) |
 | Ctrl+Alt+V | `%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe` | |
-| Ctrl+Alt+A | Claude desktop app (path from Task Manager → Open file location) | |
+| Ctrl+Alt+A | `%LOCALAPPDATA%\Microsoft\WindowsApps\claude-desktop.exe` (Store install; never use the versioned `Program Files\WindowsApps\Claude_5.x…` path) | |
+| Ctrl+Alt+Z | `C:\Program Files\Zen Browser\zen.exe` | |
 | Ctrl+Alt+D | `%LOCALAPPDATA%\Discord\Update.exe` | `--processStart Discord.exe` |
 
 Tray apps (Discord, Claude): use "If running: Start another" — "Show window" does nothing when the window is closed to the tray, and these apps hand a second launch to the running copy anyway.
