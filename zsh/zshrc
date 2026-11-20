@@ -87,7 +87,7 @@ fastfetch() {
   fi
   if [[ -f "$JE_WALLS/$slot.jpg" && -n "$WT_SESSION" ]]; then
     command fastfetch --logo "$JE_WALLS/$slot.jpg" --logo-type sixel \
-      --logo-width 34 --logo-height 9 --logo-preserve-aspect-ratio true "$@"
+      --logo-width 34 --logo-height 9 "$@"
   else
     command fastfetch "$@"
   fi
@@ -95,7 +95,7 @@ fastfetch() {
 
 # Shell integrations
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-unalias zi
+unalias zi 2>/dev/null
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
