@@ -89,7 +89,7 @@ fastfetch() {
   else                                  slot=1-morning
   fi
   local img="$JE_WALLS/$slot.jpg"
-  if [[ -f "$img" && -n "$WT_SESSION" ]] && (( $+commands[chafa] )); then
+  if [[ -f "$img" && -z "$SSH_CONNECTION" && "$TERM_PROGRAM" != vscode ]] && (( $+commands[chafa] )); then
     local cols=34 rows=11 room=16
     printf '\n%.0s' {1..$room}; printf '\e[%dA' $room   # make room so nothing scrolls mid-draw
     printf '\e7'                                         # remember the top-left corner
