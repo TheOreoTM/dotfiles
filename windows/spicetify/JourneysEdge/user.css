@@ -12,13 +12,5 @@
   background-color: rgba(185, 167, 239, 0.35);
 }
 
-/* Window-control corner: Spotify draws a translucent black strip behind
-   min/max/close (it measured ~55% black over the top bar). Make it see-through. */
-[class*="windowControls"],
-[class*="WindowControls"],
-[class*="titlebar"],
-[class*="Titlebar"],
-[class*="TitleBar"] {
-  background: transparent !important;
-  background-color: transparent !important;
-}
+/* Note: the dark block behind min/max/close is drawn by Spotify's native window,
+   not the page (checked with devtools), so CSS can't recolor it. */
