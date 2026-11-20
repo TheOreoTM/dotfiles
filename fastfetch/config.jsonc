@@ -25,7 +25,7 @@
     { "type": "cpu",      "key": " cpu",    "format": "{name}" },
     { "type": "gpu",      "key": "󰢮 gpu",    "format": "{name}" },
     { "type": "memory",   "key": " ram" },
-    { "type": "disk",     "key": "󰋊 disk",   "format": "{size-used} / {size-total} ({size-percentage})" },
+    { "type": "disk",     "key": "󰋊 disk",   "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})" },
     "break",
     { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
   ]
