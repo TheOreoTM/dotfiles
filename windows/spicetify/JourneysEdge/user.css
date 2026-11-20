@@ -12,11 +12,13 @@
   background-color: rgba(185, 167, 239, 0.35);
 }
 
-/* Window-control corner: with Spotify launched with --transparent-window-controls,
-   the min/max/close buttons sit on the page background, so paint it to match the top bar */
-html,
-body,
-.Root,
-.Root__top-container {
-  background-color: var(--spice-sidebar) !important;
+/* Window-control corner: Spotify draws a translucent black strip behind
+   min/max/close (it measured ~55% black over the top bar). Make it see-through. */
+[class*="windowControls"],
+[class*="WindowControls"],
+[class*="titlebar"],
+[class*="Titlebar"],
+[class*="TitleBar"] {
+  background: transparent !important;
+  background-color: transparent !important;
 }
