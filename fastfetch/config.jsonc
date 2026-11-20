@@ -5,7 +5,7 @@
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/logo.txt",
-    "color": { "1": "#b9a7ef", "2": "#5ee6f0", "3": "#ff6fae" },
+    "color": { "1": "#b9a7ef", "2": "#5ee6f0", "3": "#ff6fae", "4": "#5c5680" },
     "padding": { "top": 1, "left": 2, "right": 4 }
   },
   "display": {
