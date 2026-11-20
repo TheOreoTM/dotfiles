@@ -18,6 +18,8 @@ LINKS=(
   "git/gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
   "starship/starship.toml|$HOME/.config/starship.toml"
+  "fastfetch/config.jsonc|$HOME/.config/fastfetch/config.jsonc"
+  "fastfetch/logo.txt|$HOME/.config/fastfetch/logo.txt"
   "gh/config.yml|$HOME/.config/gh/config.yml"
   "htop/htoprc|$HOME/.config/htop/htoprc"
   "vscode/keybindings.json|$HOME/.config/Code/User/keybindings.json"
