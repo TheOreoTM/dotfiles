@@ -32,7 +32,7 @@ New-Item -ItemType Directory -Force "$HOME\.config\yasb" | Out-Null
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\yasb\*" "$HOME\.config\yasb\" -Force
 # Flow Launcher theme
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\flow-launcher\*.xaml" "$env:APPDATA\FlowLauncher\Themes\" -Force
-# Hide the Windows taskbar: Windhawk → Create a new mod → paste windows/windhawk/journeys-edge-hide-taskbar.wh.cpp → Compile → Enable
+# Hide the Windows taskbar: see windows/windhawk/README.md (auto-hide + Taskbar Styler + taskbar height 2)
 # VS Code theme, then pick "Journey's Edge" with Ctrl+K Ctrl+T
 code --install-extension "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\vscode-theme\journeys-edge-theme.vsix" --force
 # Starship prompt for PowerShell
