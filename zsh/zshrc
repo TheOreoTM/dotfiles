@@ -93,7 +93,7 @@ fastfetch() {
     local cols=34 rows=11 room=16
     printf '\n%.0s' {1..$room}; printf '\e[%dA' $room   # make room so nothing scrolls mid-draw
     printf '\e7'                                         # remember the top-left corner
-    printf '\e[1B\e[2C'                                  # match fastfetch's logo padding (top 1, left 2)
+    printf '\e[2C'                                       # small left margin; top lines up with the title
     chafa --format sixels --size ${cols}x${rows} "$img"   # keeps the 16:9 shape
     printf '\e8'                                         # back to the corner
     # info goes to the right of the picture: shift every line (and fastfetch's own
@@ -148,4 +148,10 @@ FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+# Show fastfetch when a new terminal tab opens (not in VS Code's terminal or nested shells)
+if [[ -o interactive && "$TERM_PROGRAM" != vscode && -z "$JE_FETCHED" ]]; then
+  export JE_FETCHED=1
+  fastfetch
 fi
