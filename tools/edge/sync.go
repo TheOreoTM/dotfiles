@@ -17,6 +17,9 @@ type syncItem struct {
 	Dests func(w *winPaths) []string // destination directories on Windows
 	After func(w *winPaths) error    // optional: reload/apply once files changed
 	Hint  string                     // shown after a change when there is no After
+	// UndoOnFail: the copy doubles as an "applied" marker, so remove it when applying
+	// fails, otherwise the next sync would think it's done
+	UndoOnFail bool
 }
 
 func syncItems() []syncItem {
@@ -25,7 +28,7 @@ func syncItems() []syncItem {
 			Name:  "yasb",
 			Files: []string{"windows/yasb/config.yaml", "windows/yasb/styles.css"},
 			Dests: func(w *winPaths) []string { return []string{filepath.Join(w.Home, ".config", "yasb")} },
-			After: func(*winPaths) error { _, err := winCmd(false, "yasbc reload"); return err },
+			After: func(*winPaths) error { _, err := winCmd(false, "yasbc", "reload"); return err },
 		},
 		{
 			Name:  "flow launcher theme",
@@ -54,16 +57,17 @@ func syncItems() []syncItem {
 			Dests: func(w *winPaths) []string {
 				return []string{filepath.Join(w.AppData, "spicetify", "Themes", "JourneysEdge")}
 			},
-			After: func(*winPaths) error { _, err := winCmd(false, "spicetify apply"); return err },
+			After: func(*winPaths) error { _, err := winCmd(false, "spicetify", "apply"); return err },
 		},
 		{
 			Name:  "vs code theme",
 			Files: []string{"windows/vscode-theme/journeys-edge-theme.vsix"},
 			// keep a copy on the Windows side: `code` refuses \\wsl paths, and it doubles as the "installed" marker
-			Dests: func(w *winPaths) []string { return []string{filepath.Join(w.LocalAppData, "edge")} },
+			Dests:      func(w *winPaths) []string { return []string{filepath.Join(w.LocalAppData, "edge")} },
+			UndoOnFail: true,
 			After: func(w *winPaths) error {
 				vsix := toWinPath(filepath.Join(w.LocalAppData, "edge", "journeys-edge-theme.vsix"))
-				_, err := winCmd(false, fmt.Sprintf(`code --install-extension "%s" --force`, vsix))
+				_, err := winCmd(false, "code", "--install-extension", vsix, "--force")
 				return err
 			},
 		},
@@ -164,6 +168,13 @@ func cmdSync(args []string) int {
 		if p.Item.After != nil {
 			if err := p.Item.After(w); err != nil {
 				warn("copied, but applying it failed: " + err.Error())
+				if p.Item.UndoOnFail {
+					for _, pr := range p.Pairs {
+						_ = os.Remove(pr[1])
+					}
+					note("will retry on the next edge sync")
+				}
+				failed++
 			} else {
 				ok("applied")
 			}
@@ -173,7 +184,7 @@ func cmdSync(args []string) int {
 	}
 	blank()
 	if failed > 0 {
-		fail(fmt.Sprintf("%d file(s) failed", failed))
+		fail(fmt.Sprintf("%d step(s) failed", failed))
 		return 1
 	}
 	if dryRun {

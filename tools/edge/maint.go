@@ -30,15 +30,15 @@ func updaters() []updater {
 			func() error { rebuildSelf(); return nil }},
 		{"spicetify", "spicetify + re-apply the spotify theme", true,
 			func() error {
-				if _, err := winCmd(true, "spicetify upgrade"); err != nil {
+				if _, err := winCmd(true, "spicetify", "upgrade"); err != nil {
 					return err
 				}
-				_, err := winCmd(true, "spicetify backup apply")
+				_, err := winCmd(true, "spicetify", "backup", "apply")
 				return err
 			}},
 		{"winget", "windows apps " + dim("(winget upgrade --all)"), true,
 			func() error {
-				_, err := winCmd(true, "winget upgrade --all --accept-source-agreements --accept-package-agreements")
+				_, err := winCmd(true, "winget", "upgrade", "--all", "--accept-source-agreements", "--accept-package-agreements")
 				return err
 			}},
 	}

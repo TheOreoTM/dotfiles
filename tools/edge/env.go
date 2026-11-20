@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -84,12 +85,24 @@ func windows() (*winPaths, error) {
 	return cachedWin, nil
 }
 
-// winCmd runs a Windows command line through cmd.exe from C:\ (PATH is the Windows one).
-func winCmd(live bool, line string) (string, error) {
+// winCmd runs a Windows command through cmd.exe from C:\ (so the Windows PATH applies).
+// Pass each argument separately: WSL interop quotes them for Windows, whereas quotes
+// embedded in one long string reach cmd.exe as \" and break the command.
+func winCmd(live bool, args ...string) (string, error) {
+	full := append([]string{"/c"}, args...)
 	if live {
-		return "", runLive("/mnt/c", "cmd.exe", "/c", line)
+		return "", runLive("/mnt/c", "cmd.exe", full...)
 	}
-	return out("/mnt/c", "cmd.exe", "/c", line)
+	o, err := out("/mnt/c", "cmd.exe", full...)
+	if err != nil && o != "" {
+		return o, fmt.Errorf("%v: %s", err, lastLine(o))
+	}
+	return o, err
+}
+
+func lastLine(s string) string {
+	ls := strings.Split(strings.TrimSpace(strings.ReplaceAll(s, "\r", "")), "\n")
+	return strings.TrimSpace(ls[len(ls)-1])
 }
 
 func toWinPath(p string) string {
