@@ -1,3 +1,7 @@
+# Windows Terminal does 24-bit colour, but WSL doesn't pass COLORTERM through; without it
+# many CLI apps fall back to 256 colours and the Journey's Edge palette turns muddy
+[[ -n "$WT_SESSION" || -n "$WSL_DISTRO_NAME" ]] && export COLORTERM="${COLORTERM:-truecolor}"
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.

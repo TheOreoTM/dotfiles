@@ -55,7 +55,7 @@ func dim(s string) string { return sMist.Render(s) }
 func edgeTheme() *huh.Theme {
 	t := huh.ThemeBase()
 
-	t.Focused.Base = t.Focused.Base.BorderForeground(cSlate)
+	t.Focused.Base = t.Focused.Base.BorderForeground(cLavender)
 	t.Focused.Title = t.Focused.Title.Foreground(cLavender).Bold(true)
 	t.Focused.Description = t.Focused.Description.Foreground(cMist)
 	t.Focused.ErrorIndicator = t.Focused.ErrorIndicator.Foreground(cEmber)
@@ -68,7 +68,7 @@ func edgeTheme() *huh.Theme {
 	t.Focused.MultiSelectSelector = t.Focused.MultiSelectSelector.Foreground(cPink).SetString("❯ ")
 	t.Focused.UnselectedOption = t.Focused.UnselectedOption.Foreground(cSnow)
 	t.Focused.FocusedButton = t.Focused.FocusedButton.Foreground(cInk).Background(cLavender)
-	t.Focused.BlurredButton = t.Focused.BlurredButton.Foreground(cSnow).Background(cSlate)
+	t.Focused.BlurredButton = t.Focused.BlurredButton.Foreground(cMist).Background(cSlate)
 	t.Focused.TextInput.Cursor = t.Focused.TextInput.Cursor.Foreground(cPink)
 	t.Focused.TextInput.Placeholder = t.Focused.TextInput.Placeholder.Foreground(cMist)
 	t.Focused.TextInput.Prompt = t.Focused.TextInput.Prompt.Foreground(cLavender)
@@ -76,9 +76,12 @@ func edgeTheme() *huh.Theme {
 
 	t.Blurred = t.Focused
 	t.Blurred.Base = t.Blurred.Base.BorderStyle(lipgloss.HiddenBorder())
-	t.Help.ShortKey = t.Help.ShortKey.Foreground(cMist)
-	t.Help.ShortDesc = t.Help.ShortDesc.Foreground(cSlate)
-	t.Help.ShortSeparator = t.Help.ShortSeparator.Foreground(cSlate)
+	t.Help.ShortKey = t.Help.ShortKey.Foreground(cLavender)
+	t.Help.ShortDesc = t.Help.ShortDesc.Foreground(cMist)
+	t.Help.ShortSeparator = t.Help.ShortSeparator.Foreground(cMist)
+	t.Help.FullKey = t.Help.ShortKey
+	t.Help.FullDesc = t.Help.ShortDesc
+	t.Help.FullSeparator = t.Help.ShortSeparator
 	return t
 }
 

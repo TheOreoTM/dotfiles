@@ -7,6 +7,8 @@ import (
 	"os"
 
 	"github.com/charmbracelet/huh"
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
 )
 
 type command struct {
@@ -64,6 +66,11 @@ func dispatch(name string, args []string) int {
 }
 
 func main() {
+	// WSL doesn't pass COLORTERM through, so colour detection falls back to 256 colours and
+	// the palette turns into dark blues. Windows Terminal does true colour — say so.
+	if os.Getenv("COLORTERM") == "" && os.Getenv("NO_COLOR") == "" {
+		lipgloss.SetColorProfile(termenv.TrueColor)
+	}
 	if _, err := os.Stat(repo(".git")); err != nil {
 		fail("no dotfiles repo at " + dotfilesDir() + " (set EDGE_DOTFILES)")
 		os.Exit(1)
