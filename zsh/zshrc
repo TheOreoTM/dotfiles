@@ -73,7 +73,19 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 alias ls='ls --color'
 alias c='clear'
 alias rzi="rm -rf **/*Zone.Identifier"
-alias dotsave="$HOME/dotfiles/scripts/dotsave"
+alias dotsave="edge save"
+
+# edge: the dotfiles CLI (tools/edge). This wrapper lets `edge pull` reload this shell,
+# which a normal program can't do for the shell that started it.
+edge() {
+  command edge "$@"
+  local rc=$?
+  if [[ -f ~/.cache/edge/reload ]]; then
+    rm -f ~/.cache/edge/reload
+    source ~/.zshrc
+  fi
+  return $rc
+}
 
 # fastfetch: on this PC, show the wallpaper that matches the time of day (same slots as the
 # Windows wallpaper switcher). chafa draws the picture (fastfetch's own sixel output adds a

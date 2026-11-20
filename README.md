@@ -39,8 +39,22 @@ code --install-extension "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\windows\vsco
 Copy-Item "\\wsl.localhost\Ubuntu\home\oreo\dotfiles\starship\starship.toml" "$HOME\.config\starship.toml" -Force
 ```
 
-## Saving changes
+## edge — the dotfiles CLI
 
-Run `dotsave` (alias for `scripts/dotsave`) to pick changed files with fzf, check them for secrets, commit and push. `dotsave -a` takes everything, `-m "msg"` sets the message, `-n` skips the push.
+`edge` (Go + Charm, source in `tools/edge`) does the day-to-day: run `edge` for a menu, or
+
+| command | what it does |
+|---|---|
+| `edge status` | unsaved changes, unpushed commits, Windows copies that are out of date |
+| `edge save` | pick changes, scan for secrets, commit and push (`-a` all, `-m "msg"`, `-n` no push) |
+| `edge pull` | pull, link anything new, reload zsh, offer a Windows sync, rebuild itself if its code changed |
+| `edge sync` | copy Windows-side configs (YASB, Flow, Starship, Zen, Spicetify, VS Code) and apply them (`-n` dry run) |
+| `edge update` | apt, starship, spicetify (+ re-apply theme), winget, edge itself |
+| `edge doctor` | tools, links, Windows copies, wallpapers, boot-unsafe Windhawk rules |
+| `edge atlas` | `git pull` the dotfiles on the server (`edge atlas ssh` to log in; host from `EDGE_ATLAS`, default `atlas`) |
+| `edge link` | create missing symlinks from the `LINKS` list in install.sh |
+
+Build / install: `go build -C ~/dotfiles/tools/edge -o ~/.local/bin/edge .` (after that, `edge update` → edge rebuilds it).
+`dotsave` is now an alias for `edge save`.
 
 See [`packages.txt`](packages.txt) for tools to install on a new machine.
