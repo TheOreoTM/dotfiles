@@ -76,7 +76,10 @@ alias rzi="rm -rf **/*Zone.Identifier"
 alias dotsave="$HOME/dotfiles/scripts/dotsave"
 
 # fastfetch: on this PC, show the wallpaper that matches the time of day (same slots as the
-# Windows wallpaper switcher). Elsewhere (e.g. the VPS) it falls back to the pixel-star logo.
+# Windows wallpaper switcher). chafa draws the picture (fastfetch's own sixel output adds a
+# coloured strip under it on WSL); fastfetch then prints the info beside it, moved right with
+# cursor jumps (not spaces, which would paint over the picture).
+# Elsewhere (e.g. the VPS, or without chafa) it falls back to the pixel-star logo.
 JE_WALLS="/mnt/c/Users/Ilan/Pictures/Wallpapers"
 fastfetch() {
   local h=$(( 10#$(date +%H) * 60 + 10#$(date +%M) )) slot
@@ -85,9 +88,19 @@ fastfetch() {
   elif (( h >= 720 ));             then slot=2-afternoon
   else                                  slot=1-morning
   fi
-  if [[ -f "$JE_WALLS/$slot.jpg" && -n "$WT_SESSION" ]]; then
-    command fastfetch --logo "$JE_WALLS/$slot.jpg" --logo-type sixel \
-      --logo-width 34 --logo-height 9 "$@"
+  local img="$JE_WALLS/$slot.jpg"
+  if [[ -f "$img" && -n "$WT_SESSION" ]] && (( $+commands[chafa] )); then
+    local cols=34 rows=11 room=16
+    printf '\n%.0s' {1..$room}; printf '\e[%dA' $room   # make room so nothing scrolls mid-draw
+    printf '\e7'                                         # remember the top-left corner
+    printf '\e[1B\e[2C'                                  # match fastfetch's logo padding (top 1, left 2)
+    chafa --format sixels --size ${cols}x${rows} "$img"   # keeps the 16:9 shape
+    printf '\e8'                                         # back to the corner
+    # info goes to the right of the picture: shift every line (and fastfetch's own
+    # absolute column jumps) right by the picture width + padding, using cursor moves only
+    local shift=$(( cols + 6 ))
+    command fastfetch --logo-type none --pipe false "$@" |
+      S=$shift perl -pe 's/\e\[(\d+)G/"\e[".($1+$ENV{S})."G"/ge; s/^/\e[$ENV{S}C/'
   else
     command fastfetch "$@"
   fi
